@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ED058D" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1a0a13" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="tc" content="#ED058D"><script>try{if(sessionStorage.getItem("theme")==="dark"){document.documentElement.dataset.theme="dark";document.getElementById("tc").content="#1a0a13"}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
 <title>GSBAIL — Government Savings Bank AI Laboratory</title>
 <meta name="description" content="GSBAIL is the AI Laboratory of the Government Savings Bank: local LLMs, document intelligence, speech recognition, 27B research and interpretable financial scoring.">
@@ -14,8 +14,9 @@
 <style>
 :root{--bg:#fff4f9;--ink:#2b0b1d;--mut:#7a5568;--line:#f4cfe3;--pen:#ED058D;--blue:#9a6400;--card:#fffafd;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#16070f;--ink:#fbe9f3;--mut:#c49bb2;--line:#3a1a2b;--pen:#ff4fae;--blue:#f0b94a;--card:#20101a}}
-:root[data-theme=dark]{--bg:#16070f;--ink:#fbe9f3;--mut:#c49bb2;--line:#3a1a2b;--pen:#ff4fae;--blue:#f0b94a;--card:#20101a}
+/* dark mode is manual only (nav toggle); default is always light */
+:root{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16070f;--ink:#fbe9f3;--mut:#c49bb2;--line:#3a1a2b;--pen:#ff4fae;--blue:#f0b94a;--card:#20101a}
 *{box-sizing:inherit;margin:0;padding:0}
 html{scroll-behavior:smooth;height:100%;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.7 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;
@@ -95,14 +96,29 @@ h3{font:400 clamp(2rem,4vw,3rem)/1 'Instrument Serif',serif;transition:color .2s
 footer{border-top:1px solid var(--line);padding:50px 0 60px;text-align:center}
 footer .hand{font-size:2.6rem;color:var(--pen);line-height:1}
 footer p{color:var(--mut);font-size:.82rem;margin-top:12px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+:root{--ease:cubic-bezier(.22,.68,.2,1)}
+.rv{opacity:0;transform:translateY(34px) scale(.985);filter:blur(6px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),filter .9s var(--ease) var(--d,0s)}
+.rv.on{opacity:1;transform:none;filter:none}
+.pj.rv{transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),filter .9s var(--ease) var(--d,0s),padding .3s}
+/* cards land first, then their hard shadows grow out */
+.rv .sn,.rv .hf{transition:transform .3s,box-shadow .8s var(--ease) .35s}
+.rv:not(.on) .sn{box-shadow:0 0 0 var(--pen)}
+.rv:not(.on) .hf{box-shadow:0 0 0 var(--ink)}
+/* headings: accent underline draws in, scribble note settles */
+.hd h2 em{background:linear-gradient(var(--pen),var(--pen)) 0 100%/0 3px no-repeat;transition:background-size .9s var(--ease) .45s}
+.hd.on h2 em{background-size:100% 3px}
+.hd .scrawl{display:inline-block;opacity:0;transform:rotate(-3deg) translateY(10px);transition:opacity .7s var(--ease) .65s,transform .7s var(--ease) .65s}
+.hd.on .scrawl{opacity:1;transform:rotate(-3deg)}
+/* section divider draws from the left */
+section{position:relative;border-top-color:transparent}
+.stg-b{border-top:0}
+section:not(.stg-b)::after{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease)}
+section.on::after{transform:none}
 @media(max-width:820px){.lk a:not(.tg){display:none}.pj{grid-template-columns:1fr}.n{font-size:3.6rem}.st{justify-self:start}.pr,.hf,.ld{grid-template-columns:1fr}.note{display:none}.ph{max-width:230px}.hf{padding:26px}}
 #cv{position:absolute;inset:0;width:100%;height:100%}.hero{overflow:hidden}.hero .wrap{position:relative;z-index:2}
 #pg{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--pen)}
 .ch{display:inline-block;font-weight:inherit;opacity:0;transform:translateY(70%) rotate(9deg);animation:up .9s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:calc(var(--i)*.1s + .1s)}@keyframes up{to{opacity:1;transform:none}}
 .sub{min-height:2.4em}.hero .wrap{text-align:center}.hero .sub{margin:34px auto 0}.hero .lead{margin:20px auto 30px}.hero h1{margin:0 auto}#rot::after{content:'|';color:var(--pen);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-.mq{overflow:hidden;white-space:nowrap;padding:14px 0;background:var(--ink);color:var(--bg);transform:rotate(-1.4deg);margin:34px -3% 0}
-.mq div{display:inline-block;animation:mq 30s linear infinite;font:400 2.1rem 'Instrument Serif',serif}.mq span{margin:0 24px}.mq i{color:var(--pen);font-style:normal}@keyframes mq{to{transform:translateX(-50%)}}
 .sts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:80px 0 20px}
 .sts b{display:block;font:400 clamp(3rem,7vw,5.4rem)/1 'Instrument Serif',serif}.sts b i{font-style:normal}.sts b small{font-size:.5em;color:var(--pen)}.sts span{font:700 1.3rem Caveat;color:var(--blue)}
 .w{opacity:.14;transition:opacity .35s}.w.on{opacity:1}
@@ -110,7 +126,7 @@ h3{display:inline-block;background:linear-gradient(var(--pen),var(--pen)) 0 100%
 .ph{transition:transform .25s}
 #ink{position:fixed;left:0;top:0;width:24px;height:24px;border:1.5px solid var(--pen);border-radius:50%;pointer-events:none;z-index:99;opacity:0;transition:scale .25s,background .25s,opacity .3s}#ink.big{scale:2;background:color-mix(in srgb,var(--pen) 22%,transparent)}
 @media(pointer:coarse){#ink{display:none}}@media(max-width:820px){.sts{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.rv{opacity:1;transform:none}.ch{opacity:1;transform:none}.w{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}.rv{opacity:1;transform:none;filter:none}.hd .scrawl{opacity:1}section::after{transform:none}.ch{opacity:1;transform:none}.w{opacity:1}}
 
 /* GSB pink theme + mobile/iPhone polish */
 html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-tap-highlight-color:rgba(237,5,141,.15)}
@@ -127,7 +143,6 @@ html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-
  .hero{padding:112px 0 50px}.sub{margin-top:26px}.lead{font-size:.97rem}
  section{padding:60px 0}.hd{margin-bottom:30px}.sts{padding:56px 0 10px}
  .pj{padding:26px 0}.pj:hover{padding-left:0}.hf{box-shadow:5px 5px 0 var(--ink);padding:22px}
- .mq{margin-left:-6%;margin-right:-6%}.mq div{font-size:1.6rem}
  .btn{width:100%;justify-content:center;margin-right:0}
  .ld{gap:30px}.ph{margin-inline:auto}.ld>div:last-child{text-align:left}
  .bib pre{font-size:.72rem;padding:16px;padding-top:40px}
@@ -231,7 +246,6 @@ html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-
  .logo{font-size:1.25rem;gap:6px}.logo img{width:28px;height:28px}
  .lk{gap:11px;font-size:.76rem}.lk a[href="#lead"],.lk a[href="#cite"]{display:none}
  .tg{padding:4px 10px;font-size:.68rem}
- .mq div{font-size:1.4rem}
  .sts span{font-size:1.15rem}
 }
 @media(max-width:360px){.lk a[href="#work"]{display:none}}
@@ -413,7 +427,7 @@ html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-
 .lc-ph{position:relative;justify-self:center;width:100%;max-width:300px}
 .lc-ph .ph{max-width:none}
 .lc-st{position:absolute;right:-14px;bottom:-12px;font:700 1.3rem Caveat,cursive;background:var(--blue);color:#fff;padding:3px 16px;border-radius:99px;transform:rotate(-5deg);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
-:root[data-theme=dark] .lc-st,:root:not([data-theme=light]) .lc-st{color:#2b0b1d}
+:root[data-theme=dark] .lc-st{color:#2b0b1d}
 .lc-bd{position:relative;min-width:0}
 .lc-bd .mono{display:block;color:var(--pen);margin-bottom:6px}
 .lc-n{font:400 clamp(2.5rem,6vw,4.4rem)/.98 'Instrument Serif',serif;letter-spacing:-.02em;margin:0}
@@ -473,7 +487,6 @@ html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-
 <a class="btn p" href="#work">See the five projects →</a><a class="btn" href="#demo">Try KaoOCR demo ↓</a><a class="btn" href="https://huggingface.co/kaopanboonyuen" target="_blank" rel="noopener">🤗 Hugging Face</a>
 <p class="ps"><i>♥</i> x1 &nbsp;AI FOR EVERY THAI HOUSEHOLD <b>▮</b></p>
 </div></header>
-<div class="mq" aria-hidden="true"><div><span>Local LLM</span><i>✺</i><span>Thai OCR</span><i>✺</i><span>Thai ASR</span><i>✺</i><span>27B research</span><i>✺</i><span>Interpretable scoring</span><i>✺</i><span>Bank-controlled</span><i>✺</i><span>Audit-ready</span><i>✺</i><span>Local LLM</span><i>✺</i><span>Thai OCR</span><i>✺</i><span>Thai ASR</span><i>✺</i><span>27B research</span><i>✺</i><span>Interpretable scoring</span><i>✺</i><span>Bank-controlled</span><i>✺</i><span>Audit-ready</span><i>✺</i></div></div>
 <div class="wrap sts rv"><div><b><i data-n="5">0</i></b><span>flagship projects</span></div><div><b><i data-n="27">0</i><small>B</small></b><span>parameters in research</span></div><div><b><i data-n="100">0</i><small>%</small></b><span>local-first design</span></div><div><b><i data-n="0">0</i></b><span>customer files published</span></div></div>
 
 <section><div class="wrap rv">
@@ -714,7 +727,9 @@ html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-
 
 <script>
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='copied ✓'}catch(e){b.textContent='select & copy'}setTimeout(()=>b.textContent='copy',1600)});
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+const io=new IntersectionObserver(e=>{let i=0;e.forEach(x=>{if(x.isIntersecting){x.target.style.setProperty('--d',Math.min(i++,5)*.09+'s');x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const sio=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');sio.unobserve(x.target)}}),{threshold:.04});
+document.querySelectorAll('section').forEach(el=>sio.observe(el));
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=document.getElementById('top');
 const cv=document.getElementById('cv'),cx=cv.getContext('2d'),root=document.documentElement;let vis=true;
@@ -837,7 +852,7 @@ const pg=document.getElementById('pg');function sc(){pg.style.width=scrollY/(doc
 new IntersectionObserver((e,o)=>e.forEach(x=>{if(!x.isIntersecting)return;o.unobserve(x.target);x.target.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1500);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}),{threshold:.4}).observe(document.querySelector('.sts'));
 const ph=document.querySelector('.ph');ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform='rotate(-2.5deg) perspective(600px) rotateY('+x*16+'deg) rotateX('+-y*16+'deg)'});ph.addEventListener('pointerleave',()=>ph.style.transform='');
 if(matchMedia('(pointer:fine)').matches){const k=document.getElementById('ink');let x=0,y=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;k.style.opacity=1});(function f(){x+=(tx-x)*.18;y+=(ty-y)*.18;k.style.transform='translate('+(x-12)+'px,'+(y-12)+'px)';requestAnimationFrame(f)})();document.addEventListener('pointerover',e=>k.classList.toggle('big',!!e.target.closest('a,button,.pj')))}
-document.getElementById('th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+document.getElementById('th').onclick=()=>{const r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;document.getElementById('tc').content=n==='dark'?'#1a0a13':'#ED058D';try{sessionStorage.setItem('theme',n)}catch(e){}};
 (()=>{const b=document.querySelector('.dt');if(!b)return;const bd=b.closest('.sn').querySelector('.bd'),set=on=>{bd.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'▣ detect':'▢ detect'};b.onclick=()=>set(!bd.classList.contains('on'));new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>set(true),700)}},{threshold:.6}).observe(bd)})();
 
 /* showcase: 8-bit stage scene */
