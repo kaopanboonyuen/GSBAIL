@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://kaopanboonyuen.github.io/GSBAIL/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://kaopanboonyuen.github.io/GSBAIL/gsbail_img/gsb_ai_showcase/GSB_AI_Showcase_0004.jpg</image:loc>
+      <image:caption>Dr. Teerapong Panboonyuen presenting GSB AI at the GSB Data and AI Culture Showcase 2026</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kaopanboonyuen.github.io/GSBAIL/gsbail_img/Welcome_Board.png</image:loc>
+      <image:caption>Welcome board for Dr. Kao at the GSB Data and AI Team</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://kaopanboonyuen.github.io/GSBAIL/gsbail_img/my_talk_ai_in_banking/GSB_AI_Event_02.jpg</image:loc>
+      <image:caption>AI in Banking talk by Dr. Teerapong Panboonyuen at Government Savings Bank</image:caption>
+    </image:image>
+  </url>
+</urlset>
