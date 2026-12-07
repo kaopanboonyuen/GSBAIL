@@ -565,7 +565,7 @@ html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-
 
 /* ---- fun fact: GSBAIL ---- */
 .ff-dec{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 34px}
-.ff-dec span{display:inline-flex;align-items:baseline;gap:8px;border:1.5px solid var(--ink);background:var(--card);padding:8px 16px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font:400 1.15rem 'Instrument Serif','Noto Sans Thai',serif}
+.ff-dec span{display:inline-flex;align-items:baseline;gap:1px;border:1.5px solid var(--ink);background:var(--card);padding:8px 16px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font:400 1.15rem 'Instrument Serif','Noto Sans Thai',serif}
 .ff-dec b{font:700 1.7rem/1 Caveat,cursive;color:var(--pen)}
 .ff-g{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
 .ff-c{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:26px 26px 24px;box-shadow:6px 6px 0 var(--pen)}
@@ -579,7 +579,11 @@ html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-
 .ff-v{margin-top:26px}
 .ff-v .tags span{color:var(--ink);border-color:var(--ink)}
 .ff-v .tags span.a{background:var(--pen);border-color:var(--pen);color:#fff}
-@media(max-width:820px){.ff-g{grid-template-columns:1fr}.ff-c{box-shadow:5px 5px 0 var(--pen)}.ff-c:nth-child(2){box-shadow:5px 5px 0 var(--ink)}}
+.ff-c{min-width:0}.ff-c .mono{display:block}.ff-c h3{display:block}.ff-c p{overflow-wrap:break-word}.ff-c h3 .nw{white-space:nowrap}
+.ff-c[lang=th] h3{line-height:1.4}
+@media(max-width:820px){.ff-g{grid-template-columns:1fr;gap:26px}.ff-c{padding:24px 22px 22px}.ff-v{margin-top:34px}.ff-c{box-shadow:5px 5px 0 var(--pen)}.ff-c:nth-child(2){box-shadow:5px 5px 0 var(--ink)}}
+@media(max-width:480px){.ff-dec{gap:8px 8px;margin-bottom:26px}.ff-dec span{padding:6px 12px;font-size:1rem}.ff-dec b{font-size:1.45rem}.ff-c{padding:22px 18px 20px}.ff-c h3{font-size:clamp(1.55rem,7.4vw,1.9rem);margin-bottom:12px}.ff-c .mono{display:block;font-size:.62rem;letter-spacing:.06em;line-height:1.5}.ff-c p{font-size:.93rem}.ff-v .tags{gap:7px}.ff-v .tags span{font-size:.64rem;padding:3px 9px}}
+@media(max-width:360px){.ff-c{padding:20px 16px 18px}.ff-c h3{font-size:1.5rem}}
 </style>
 </head>
 <body>
@@ -797,12 +801,12 @@ html{-webkit-text-size-adjust:100%;overflow-x:clip}body{overflow-x:clip;-webkit-
 <div class="ff-dec rv" aria-label="GSBAIL acronym"><span><b>G</b>overnment</span><span><b>S</b>avings</span><span><b>B</b>ank</span><span><b>A</b>rtificial</span><span><b>I</b>ntelligence</span><span><b>L</b>aboratory</span></div>
 <div class="ff-g rv">
 <article class="ff-c" lang="en"><span class="mono">English · the short version of a long ambition</span>
-<h3>From a national bank, <em>to world-class research.</em></h3>
+<h3>From a national bank,<br><em>to world-class research.</em></h3>
 <p><b>GSBAIL</b> is the deep-research arm of Thailand's Government Savings Bank, founded and built by <b>Dr. Teerapong Panboonyuen (Dr. Kao)</b> as Head of AI Research and Vice President of AI at the bank. Its mission is to push frontier AI forward while keeping it <b>sovereign</b>: models, data and know-how that remain under the bank's own control, in step with the Bank of Thailand's direction.</p>
 <p>Beyond building models, the lab takes on <b>risk governance and AI policy frameworks</b>, helping financial institutions adopt AI safely, accountably and responsibly.</p>
 <p>The bar is set deliberately high: peer-reviewed work at <b>A* venues</b> and <b>Tier-1/Q1 journals</b>, so that world-class AI research can carry the Government Savings Bank's name.</p></article>
 <article class="ff-c" lang="th"><span class="mono">ภาษาไทย · ความทะเยอทะยานฉบับย่อ</span>
-<h3>จากธนาคารของรัฐ <em>สู่งานวิจัยระดับโลก</em></h3>
+<h3>จากธนาคารของรัฐ<br><em>สู่<span class="nw">งานวิจัย</span><span class="nw">ระดับโลก</span></em></h3>
 <p><b>GSBAIL</b> คือห้องปฏิบัติการวิจัย AI เชิงลึกของธนาคารออมสิน ก่อตั้งและพัฒนาโดย <b>ดร.ธีรพงศ์ ปานบุญยืน (ดร.เก้า)</b> ในฐานะ Head of AI Research และรองผู้อำนวยการฝ่ายปัญญาประดิษฐ์ (Vice President of AI) ของธนาคารออมสิน มุ่งผลักดันงานวิจัยแนวหน้าภายใต้แนวคิด <b>Sovereign AI</b> คือโมเดล ข้อมูล และองค์ความรู้ที่ธนาคารกำกับดูแลได้เอง สอดคล้องกับทิศทางของธนาคารแห่งประเทศไทย (ธปท.)</p>
 <p>นอกจากการสร้างโมเดล ห้องแลปยังให้ความสำคัญกับ <b>การกำกับดูแลความเสี่ยงและการวางกรอบนโยบาย AI</b> เพื่อให้สถาบันการเงินใช้ AI ได้อย่างปลอดภัย โปร่งใส และมีความรับผิดชอบ</p>
 <p>เป้าหมายคือการตีพิมพ์ในเวทีระดับ <b>A*</b> และวารสาร <b>Tier-1/Q1</b> เพื่อให้งานวิจัย AI ระดับโลกมีชื่อของธนาคารออมสินกำกับอยู่</p></article>
