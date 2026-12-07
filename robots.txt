@@ -1,0 +1,5 @@
+# GSBAIL — https://kaopanboonyuen.github.io/GSBAIL/
+User-agent: *
+Allow: /
+
+Sitemap: https://kaopanboonyuen.github.io/GSBAIL/sitemap.xml
