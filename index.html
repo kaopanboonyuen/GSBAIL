@@ -847,7 +847,7 @@ https://kaopanboonyuen.github.io/GSBAIL/</pre></div>
 @media(min-width:561px) and (max-width:1024px){#kaollm .trio{grid-template-columns:1fr}}
 </style><div class="wrap">
 <div class="hd"><h2 id="mofT">Introducing <em>KaoLLM.</em></h2><span class="scrawl">Mon · 21 Dec 2026 ★ Ministry of Finance</span></div>
-<p class="lead">The first official local large language model of the Government Savings Bank. We presented it in person to Prime Minister Anutin Charnvirakul and to Dr. Ekniti Nitithanprapas, Deputy Prime Minister and Minister of Finance. Version one is here, built by GSBAIL with AI governance, AI ethics and responsible AI at its core, so that customer data does not have to leave the bank or the country.</p>
+<p class="lead">The first official local large language model of the Government Savings Bank. We presented it in person to Prime Minister Anutin Charnvirakul and to Dr. Ekniti Nitithanprapas, Deputy Prime Minister and Minister of Finance. Version one is here, built by GSBAIL with AI governance, AI ethics and responsible AI at its core, so that customer data does not have to leave the bank or the country. <a class="in" href="https://kaopanboonyuen.github.io/GSBAIL/" target="_blank" rel="noopener">Read the blog ↗</a></p>
 <figure class="sn" style="--r:-0.5deg"><img src="gsbail_img/Kao_Ministry_of_Finance_2026_4K/web/Kao_Ministry_of_Finance_2026_003_4K.jpg" width="1800" height="1200" alt="Dr. Kao and a colleague presenting on a laptop to the Prime Minister, the Deputy Prime Minister and officials at the Ministry of Finance" loading="lazy" decoding="async"><figcaption>Presenting KaoLLM to the Prime Minister and the Deputy Prime Minister and Minister of Finance</figcaption></figure><div class="duo"><figure class="sn" style="--r:-1.4deg"><img src="gsbail_img/Kao_Ministry_of_Finance_2026_4K/web/Kao_Ministry_of_Finance_2026_001_4K.jpg" width="1800" height="1344" alt="Press cameras surrounding the KaoLLM presentation at the Ministry of Finance" loading="lazy" decoding="async"><figcaption>All cameras on the demo</figcaption></figure><figure class="sn" style="--r:1.4deg"><img src="gsbail_img/Kao_Ministry_of_Finance_2026_4K/web/Kao_Ministry_of_Finance_2026_002_4K.jpg" width="1800" height="1702" alt="Dr. Kao explaining KaoChat with a laptop in the Ministry of Finance hall" loading="lazy" decoding="async"><figcaption>Walking our guests through KaoChat</figcaption></figure></div>
 <div class="trio"><div><h3>KaoLLM</h3><p>Our local LLM: the foundation that runs inside the bank’s own walls.</p></div>
 <div><h3>KaoChat</h3><p>Chat Q&amp;A and an agentic data analyst. It analyses finance, loan and product data, draws visualisations and surfaces insights.</p></div>
@@ -1309,5 +1309,19 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();pi
 <script>
 (function(){var f=document.getElementById('stgF'),b=f&&f.querySelector('.stg-t');if(!b)return;b.onclick=function(){var on=f.classList.toggle('full');b.setAttribute('aria-pressed',on);b.textContent=on?'⤡ wide crop':'⤢ full frame'}})();
 </script>
+<!-- Snow only, 22-26 December every year. Preview: ?snow=1, off: ?snow=0 -->
+<script>(function(){
+var r=document.documentElement;
+var d=new Date(),q=/[?&]snow=([01])/.exec(location.search);
+if(!(q?q[1]=='1':d.getMonth()==11&&d.getDate()>=22&&d.getDate()<=26)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var c=document.createElement('canvas');c.id='snow';c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+var x=c.getContext('2d'),w,h,f=[],last=0;
+function size(){var k=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*k;c.height=h*k;x.setTransform(k,0,0,k,0,0);
+var n=Math.min(110,Math.round(w/12));while(f.length<n)f.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.6,p:Math.random()*6.3});f.length=n}
+function draw(t){var dt=Math.min((t-last)/1000,.05);last=t;x.clearRect(0,0,w,h);
+x.fillStyle=r.getAttribute('data-theme')=='dark'?'rgba(255,255,255,.75)':'rgba(150,183,222,.65)';
+f.forEach(function(s){s.y+=(14+s.r*11)*dt;s.x+=Math.sin(t/1400+s.p)*10*dt;if(s.y>h+4){s.y=-4;s.x=Math.random()*w}
+x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()});requestAnimationFrame(draw)}
+addEventListener('resize',size);size();requestAnimationFrame(draw)})();</script>
 </body>
 </html>
