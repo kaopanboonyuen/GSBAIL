@@ -888,6 +888,8 @@ https://kaopanboonyuen.github.io/GSBAIL/</pre></div>
 #kaollm #ksA h4{margin:20px 0 4px;font-size:1.05rem}#kaollm #ksA p,#kaollm #ksA ul{margin:6px 0;max-width:72ch}
 @media(max-width:560px){#kaollm .ks-k{grid-template-columns:1fr}#kaollm .ks-b{grid-template-columns:6.5em 1fr 4.2em}}
 @media(prefers-reduced-motion:reduce){#ksA>*,#kaollm .ks-b i{animation:none}}
+#kaollm .ks .ks-play{margin-left:auto}#kaollm .ks-prog{display:block;flex:0 0 100%;height:5px;border-radius:5px;background:linear-gradient(90deg,#ed058d,#f0b94a);transform-origin:left;transform:scaleX(0)}
+@keyframes ksprog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 </div>
 <script>(function(){
@@ -926,7 +928,26 @@ var p=['<p><strong>'+d.s+'</strong></p>',
 '<div><h4>Recommended next steps</h4><ul>'+d.a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'];
 A.innerHTML=p.join('');[].forEach.call(A.children,function(c,i){c.style.animationDelay=(i*.35)+'s'});
 bs.forEach(function(b,i){b.setAttribute('aria-pressed',i==n)})}
-bs.forEach(function(b,i){b.onclick=function(){show(i)}});show(0);
+var box=root.querySelector('.ks'),cur=0,timer=null,left=0,since=0,total=0,seen=false,hover=false,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var pb=document.createElement('button');pb.type='button';pb.className='ks-play';var bar=document.createElement('i');bar.className='ks-prog';
+bs[0].parentNode.appendChild(pb);bs[0].parentNode.appendChild(bar);
+function label(){pb.textContent=stopped?'▶ Auto play':'❚❚ Pause'}
+function running(){return seen&&!hover&&!stopped&&!document.hidden}
+function sync(){clearTimeout(timer);if(since){left-=Date.now()-since;since=0}
+bar.style.animationPlayState=running()?'running':'paused';
+if(running()){since=Date.now();timer=setTimeout(function(){go((cur+1)%bs.length)},Math.max(left,0))}}
+function go(n){cur=n;show(n);clearTimeout(timer);since=0;
+total=left=Math.min(6000,Math.max(4000,A.textContent.split(/\s+/).length*50));
+bar.style.animation='none';void bar.offsetWidth;bar.style.animation='ksprog '+total+'ms linear both';sync()}
+[].forEach.call(bs,function(b,i){b.onclick=function(){go(i)}});
+pb.onclick=function(){stopped=!stopped;hover=false;label();sync()};
+box.addEventListener('pointerenter',function(e){if(e.pointerType=='mouse'){hover=true;sync()}});
+box.addEventListener('pointerleave',function(){hover=false;sync()});
+document.addEventListener('visibilitychange',sync);
+function fit(){var h=0;box.style.minHeight='';[].forEach.call(bs,function(b,i){show(i);h=Math.max(h,box.offsetHeight)});box.style.minHeight=h+'px';show(cur)}
+var wide=innerWidth;addEventListener('resize',function(){if(innerWidth!=wide){wide=innerWidth;fit()}});
+label();fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){fit();go(cur)});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){var v=e[e.length-1].isIntersecting;if(v&&!seen){seen=true;go(cur)}else{seen=v;sync()}},{threshold:.1}).observe(box)}else{seen=true;go(0)}
 })();</script></section>
 
 <section id="day1"><div class="wrap">
