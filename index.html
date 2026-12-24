@@ -950,6 +950,41 @@ label();fit();(document.fonts?document.fonts.ready:Promise.resolve()).then(funct
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){var v=e[e.length-1].isIntersecting;if(v&&!seen){seen=true;go(cur)}else{seen=v;sync()}},{threshold:.1}).observe(box)}else{seen=true;go(0)}
 })();</script></section>
 
+<section id="poster" aria-labelledby="psT"><style>
+#poster{--pk:#ff3d9a;--cy:#5fd4ff;isolation:isolate;overflow:hidden;padding-block:96px;color:#eef1ff;background:radial-gradient(60% 45% at 12% 8%,#d8006c38,transparent),radial-gradient(55% 50% at 92% 88%,#0b7fb840,transparent),#070b1f}
+#poster::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(75% 75% at 50% 45%,#000,transparent);mask:radial-gradient(75% 75% at 50% 45%,#000,transparent)}
+#poster .wrap{width:min(1240px,100% - 36px)}
+#poster .mono{color:#9aa6d6}
+#poster .hd{margin-bottom:14px}#poster h2 em{color:var(--pk)}#poster .scrawl{color:var(--cy)}
+#poster .ps-lead{max-width:68ch;color:#c5ccea;margin:0 0 34px}
+#poster .ps-win{border:1px solid #ffffff24;border-radius:18px;background:#0d1330cc;box-shadow:0 40px 90px -30px #000,0 0 80px -24px #d8006c99;overflow:hidden}
+#poster .ps-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 18px;border-bottom:1px solid #ffffff1a}
+#poster .ps-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pk);box-shadow:0 0 10px var(--pk);margin-right:10px;animation:psPulse 2s ease-in-out infinite}
+@keyframes psPulse{50%{opacity:.3}}
+#poster .ps-view{display:block;position:relative;width:100%;padding:14px;overflow:hidden}
+#poster .ps-view img{display:block;width:100%;height:auto;aspect-ratio:6614/4677;border-radius:8px}
+#poster .ps-scan{position:absolute;left:14px;right:14px;top:0;height:90px;pointer-events:none;border-bottom:1px solid #5fd4ffaa;background:linear-gradient(transparent,#5fd4ff26);opacity:0;animation:psScan 7s linear infinite}
+@keyframes psScan{0%{top:-90px;opacity:1}45%{top:100%;opacity:1}46%,100%{top:100%;opacity:0}}
+#poster .ps-acts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+#poster .ps-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:99px;border:1px solid #ffffff3d;background:#ffffff0a;color:#fff;font:600 .9rem Inter,system-ui,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+#poster .ps-btn:hover{transform:translateY(-2px);border-color:var(--cy)}
+#poster .ps-btn.p{border:0;background:linear-gradient(100deg,#d8006c,#ff3d9a);box-shadow:0 10px 30px -10px #ff3d9a}
+#poster .ps-tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:24px;list-style:none}
+#poster .ps-tags li{border:1px solid #ffffff1f;border-radius:6px;padding:4px 12px;font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#9aa6d6}
+@media(max-width:560px){#poster{padding-block:60px}#poster .ps-view,#poster .ps-acts{margin-inline:0}#poster .ps-view{padding:6px}#poster .ps-scan{left:6px;right:6px}#poster .ps-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){#poster .ps-scan{display:none}}
+</style><div class="wrap">
+<div class="hd rv"><h2 id="psT">KaoLLM, <em>the poster.</em></h2><span class="scrawl">Thu · 24 Dec 2026 ✦ GSBAIL</span></div>
+<p class="ps-lead rv">Sovereignty-constrained agentic intelligence: on-premise multimodal language systems for privacy-critical domains. The system design, the mathematics behind KaoOCR and our ThaiOCRBench results, including where we trail, on one page.</p>
+<div class="ps-win rv">
+<div class="ps-bar"><span class="mono"><i class="ps-dot"></i>GSBAIL // research poster</span><span class="mono">A3 · landscape</span></div>
+<div class="ps-view"><img src="gsbail_img/poster_kaollm/KaoLLM_GSBAIL_Poster.png" width="6614" height="4677" alt="KaoLLM research poster from GSBAIL: abstract, system architecture, KaoOCR Ledger and General methods, training recipe, ThaiOCRBench results, limitations and references" loading="lazy" decoding="async"><span class="ps-scan" aria-hidden="true"></span></div>
+</div>
+<div class="ps-acts rv"><a class="ps-btn p" href="gsbail_img/poster_kaollm/KaoLLM_GSBAIL_Poster.pdf" download="KaoLLM_GSBAIL_Poster.pdf">↓ Download poster (PDF, A3)</a></div>
+<ul class="ps-tags rv"><li>On-premise</li><li>Agentic analysis</li><li>Thai document AI</li><li>Open weights: KaoOCR</li></ul>
+</div>
+</section>
+
 <section id="day1"><div class="wrap">
 <div class="hd rv"><h2>My Day 1 <em>at GSB.</em></h2><span class="scrawl">Mon · 10 Aug 2026 ✿</span><canvas class="px" data-m="day1" width="36" height="22" aria-hidden="true"></canvas></div>
 <div class="cmd rv"><span><b>$</b> git commit -m "day 1: hello, world"</span><span><em>[main 0x01]</em> welcome_party <em>100%</em> ✓</span></div>
