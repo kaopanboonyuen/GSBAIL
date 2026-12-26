@@ -1344,19 +1344,45 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();pi
 <script>
 (function(){var f=document.getElementById('stgF'),b=f&&f.querySelector('.stg-t');if(!b)return;b.onclick=function(){var on=f.classList.toggle('full');b.setAttribute('aria-pressed',on);b.textContent=on?'⤡ wide crop':'⤢ full frame'}})();
 </script>
-<!-- Snow only, 22-26 December every year. Preview: ?snow=1, off: ?snow=0 -->
+<!-- Snow with piles you can brush away, 22 Dec - 5 Jan. Preview: ?snow=1, off: ?snow=0 -->
 <script>(function(){
-var r=document.documentElement;
-var d=new Date(),q=/[?&]snow=([01])/.exec(location.search);
-if(!(q?q[1]=='1':d.getMonth()==11&&d.getDate()>=22&&d.getDate()<=26)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var r=document.documentElement,d=new Date(),m=d.getMonth(),q=/[?&]snow=([01])/.exec(location.search);
+if(!(q?q[1]=='1':(m==11&&d.getDate()>=22)||(m==0&&d.getDate()<=5))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var c=document.createElement('canvas');c.id='snow';c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
-var x=c.getContext('2d'),w,h,f=[],last=0;
-function size(){var k=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*k;c.height=h*k;x.setTransform(k,0,0,k,0,0);
-var n=Math.min(110,Math.round(w/12));while(f.length<n)f.push({x:Math.random()*w,y:Math.random()*h,r:1+Math.random()*2.6,p:Math.random()*6.3});f.length=n}
-function draw(t){var dt=Math.min((t-last)/1000,.05);last=t;x.clearRect(0,0,w,h);
-x.fillStyle=r.getAttribute('data-theme')=='dark'?'rgba(255,255,255,.75)':'rgba(150,183,222,.65)';
-f.forEach(function(s){s.y+=(14+s.r*11)*dt;s.x+=Math.sin(t/1400+s.p)*10*dt;if(s.y>h+4){s.y=-4;s.x=Math.random()*w}
-x.beginPath();x.arc(s.x,s.y,s.r,0,6.3);x.fill()});requestAnimationFrame(draw)}
-addEventListener('resize',size);size();requestAnimationFrame(draw)})();</script>
+var x=c.getContext('2d'),w,h,f=[],puff=[],pile=[],S=6,MAX,last=0,px=null,py=null;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function flake(y){var t=Math.random()*4|0,s=rnd(2,5),pts=[],i;
+ for(i=0;i<7;i++)pts.push(rnd(.45,1.35));
+ return{x:rnd(0,w),y:y,s:s,t:t,pts:pts,a:rnd(0,6.3),va:rnd(-1,1),p:rnd(0,6.3)}}
+function size(){var k=Math.min(devicePixelRatio||1,2),i,n;w=innerWidth;h=innerHeight;c.width=w*k;c.height=h*k;x.setTransform(k,0,0,k,0,0);
+ MAX=Math.min(150,h*.2);n=Math.ceil(w/S)+1;while(pile.length<n)pile.push(0);pile.length=n;
+ n=Math.min(140,Math.round(w/9));while(f.length<n)f.push(flake(rnd(-h,h)));f.length=n}
+function shape(s){var i,a,l;x.save();x.translate(s.x,s.y);x.rotate(s.a);x.beginPath();
+ if(s.t<2){for(i=0;i<7;i++){a=i/7*6.283;l=s.s*s.pts[i];x[i?'lineTo':'moveTo'](Math.cos(a)*l,Math.sin(a)*l*(s.t?.55:1))}x.fill()}
+ else if(s.t==2){for(i=0;i<3;i++){a=i*1.047;l=s.s*1.5;x.moveTo(-Math.cos(a)*l,-Math.sin(a)*l);x.lineTo(Math.cos(a)*l,Math.sin(a)*l)}x.stroke()}
+ else{x.ellipse(0,0,s.s*1.2,s.s*.45,0,0,6.3);x.fill()}
+ x.restore()}
+function add(at,v){var i=Math.round(at/S),k;for(k=-5;k<=5;k++)if(pile[i+k]!==undefined)pile[i+k]=Math.min(MAX*(.8+.2*Math.sin((i+k)/9)),pile[i+k]+v*(1-Math.abs(k)/6))}
+function brush(e){var p=e.touches?e.touches[0]:e,mx=p.clientX,my=p.clientY,dx=px===null?0:mx-px,R=38,i,o,t,cut;px=mx;py=my;
+ for(i=Math.max(0,(mx-R)/S|0);i<pile.length&&i*S<=mx+R;i++){o=i*S-mx;if(Math.abs(o)>R)continue;
+  t=Math.max(0,h-(my+Math.sqrt(R*R-o*o)));cut=pile[i]-t;
+  if(cut>0){pile[i]-=cut*.7;if(puff.length<160&&Math.random()<.5)puff.push({x:i*S,y:h-pile[i],vx:dx*6+rnd(-70,70),vy:rnd(-220,-60),s:rnd(1.5,4),l:1})}}
+ f.forEach(function(s){if(Math.hypot(s.x-mx,s.y-my)<R){s.x+=dx*.8+(s.x<mx?-6:6);s.a+=1}})}
+function draw(t){var dt=Math.min((t-last)/1000,.05),i,dark=r.getAttribute('data-theme')=='dark';last=t;x.clearRect(0,0,w,h);
+ x.fillStyle=x.strokeStyle=dark?'rgba(255,255,255,.8)':'rgba(140,175,220,.75)';x.lineWidth=1;
+ f.forEach(function(s,n){s.y+=(12+s.s*9)*dt;s.x+=Math.sin(t/1200+s.p)*14*dt;s.a+=s.va*dt;
+  if(s.x<-8)s.x=w+8;else if(s.x>w+8)s.x=-8;
+  if(s.y>h-(pile[Math.round(s.x/S)]||0)){add(s.x,s.s*.35);f[n]=flake(rnd(-60,-8))}else shape(s)});
+ add(rnd(0,w),.8);
+ for(i=1;i<pile.length-1;i++)pile[i]+=((pile[i-1]+pile[i+1])/2-pile[i])*.08;
+ x.fillStyle=dark?'rgba(225,235,250,.92)':'rgba(240,246,254,.95)';x.strokeStyle='rgba(150,183,222,.55)';x.beginPath();x.moveTo(-2,h+2);
+ for(i=0;i<pile.length;i++)x.lineTo(i*S,h-pile[i]+(pile[i]>2?Math.sin(i*1.7):2));
+ x.lineTo(w+2,h+2);x.fill();x.stroke();
+ for(i=puff.length-1;i>=0;i--){var p=puff[i];p.vy+=420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*1.3;
+  if(p.l<=0){puff.splice(i,1);continue}x.globalAlpha=p.l;x.beginPath();x.arc(p.x,p.y,p.s,0,6.3);x.fill();x.stroke();x.globalAlpha=1}
+ requestAnimationFrame(draw)}
+addEventListener('resize',size);addEventListener('pointermove',brush,{passive:true});addEventListener('touchmove',brush,{passive:true});
+['pointerdown','touchend','pointercancel'].forEach(function(n){addEventListener(n,function(){px=null},{passive:true})});
+size();requestAnimationFrame(draw)})();</script>
 </body>
 </html>
