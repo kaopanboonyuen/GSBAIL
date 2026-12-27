@@ -1140,12 +1140,20 @@ R(x-13,gy-6,26,6,wd);R(x-14,gy-7,28,1,wl);
 for(let j=0;j<28;j++){const c=Math.floor(j/3)%2?P.wh:aw;R(x-14+j,gy-26,1,4,c);if(j%3===1)R(x-14+j,gy-22,1,1,c)}
 if(dk){[-16,14].forEach(d=>{R(x+d,gy-22,2,3,'#ffd23f');cx.globalAlpha=.25;R(x+d-2,gy-24,6,7,'#ffd23f');cx.globalAlpha=1})}
 sign(x,lb);if(window.SNOW)roof(x,[...lb].length*4+3);const k=Math.floor(T/2.6+i*.5);if(k!==le[i]){le[i]=k;coins.push({x:x,y:gy-28,t:T})}}
-function roof(x,ow){const ox=x-(ow>>1),g=Math.min(1,.45+(T-(window.SNOW||0))/25);
-for(let i=-1;i<=ow;i++){const e=Math.min(1,(i+2)/4,(ow+1-i)/4),t=Math.max(1,Math.round((2.6+1.3*Math.sin(i*.55+x)+.6*Math.sin(i*1.7))*g*e));
-R(ox+i,gy-35-t,1,t+1,'#ffffff');R(ox+i,gy-35,1,1,'#cfdff6');if(i%7===3)R(ox+i,gy-34,1,1,'#ffffff')}
-[[-1,3],[1,2],[ow-2,2],[ow,3]].forEach(d=>R(ox+d[0],gy-34,1,Math.ceil(d[1]*g),'#dcebff'));
-[-15,10].forEach(d=>{R(x+d,gy-27,5,2,'#ffffff');R(x+d+1,gy-28,3,1,'#ffffff');R(x+d,gy-25,1,1,'#cfdff6')});
+const RS={};
+/* roof snow is kept per pixel column, so the mouse or a finger can knock it off; it settles back by itself */
+function roof(x,ow){const ox=x-(ow>>1),g=Math.min(1,.45+(T-(window.SNOW||0))/25),o=RS[x]||(RS[x]={a:Array(ow+2).fill(1),c:[1,1]});o.ox=ox;o.ow=ow;
+o.a=o.a.map(v=>Math.min(1,v+.006));o.c=o.c.map(v=>Math.min(1,v+.006));
+for(let i=-1;i<=ow;i++){const v=o.a[i+1],e=Math.min(1,(i+2)/4,(ow+1-i)/4),t=Math.round((2.6+1.3*Math.sin(i*.55+x)+.6*Math.sin(i*1.7))*g*e*v);if(t<1)continue;
+R(ox+i,gy-35-t,1,t+1,'#ffffff');R(ox+i,gy-35,1,1,'#cfdff6');if(i%7===3&&v>.6)R(ox+i,gy-34,1,1,'#ffffff')}
+[[-1,3],[1,2],[ow-2,2],[ow,3]].forEach(d=>{const n=Math.round(d[1]*g*o.a[d[0]+1]);if(n)R(ox+d[0],gy-34,1,n,'#dcebff')});
+[-15,10].forEach((d,j)=>{const v=o.c[j];if(v<.3)return;R(x+d,gy-26-(v>.6),5,1+(v>.6),'#ffffff');if(v>.85)R(x+d+1,gy-28,3,1,'#ffffff');R(x+d,gy-25,1,1,'#cfdff6')});
 R(x-14,gy-8,4,1,'#ffffff');R(x+9,gy-8,5,1,'#ffffff')}
+window.brushRoof=function(mx,my){const q=cv.getBoundingClientRect(),px=(mx-q.left)/s,py=(my-q.top)/s,out=[];if(py<gy-46||py>gy-18)return out;
+const hit=(col,row)=>out.push({x:q.left+col*s,y:q.top+row*s});
+for(const k in RS){const o=RS[k];o.a.forEach((v,j)=>{const col=o.ox+j-1;if(v>.15&&Math.abs(col-px)<7){o.a[j]=0;hit(col,gy-37)}});
+[-13,12].forEach((d,j)=>{if(o.c[j]>.3&&Math.abs(+k+d-px)<8){o.c[j]=0;hit(+k+d,gy-27)}})}
+if(out.length)frame();return out};
 function pig(x,y){const b=Math.round(Math.abs(Math.sin(T*8))*2),p='#ff8fc4',q='#f95ba6';
 R(x-5,y-8-b,10,6,p);R(x-4,y-9-b,8,1,p);R(x-4,y-2-b,8,1,p);R(x+5,y-6-b,2,3,q);R(x+5,y-5-b,1,1,'#b3345f');R(x+1,y-11-b,2,2,q);R(x+3,y-7-b,1,1,INK);R(x-2,y-9-b,3,1,'#b3345f');
 R(x-4,y-2-b,2,2+b,q);R(x+2,y-2-b,2,2+b,q);R(x-6,y-7-b,1,2,q);
@@ -1408,7 +1416,13 @@ function ridge(dy,amp,freq,ph,keep){var i,p,y,py,px1,base=h+EXTRA+4;x.beginPath(
  x.lineTo(w+4,py);x.lineTo(w+4,base);x.closePath()}
 function layer(top,bot,dy,amp,freq,ph,keep,shade,blur){var g=x.createLinearGradient(0,h-MAX,0,h+20);g.addColorStop(0,top);g.addColorStop(1,bot);
  ridge(dy,amp,freq,ph,keep);x.fillStyle=g;x.shadowColor=shade;x.shadowBlur=blur;x.shadowOffsetY=-3;x.fill();x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0}
-function drawPile(dark,t){var C=dark?[['#6f86b8','#53699c'],['#9db2dc','#7b92c2'],['#e3ecfb','#b4c6e8'],['#f4f8ff','#cbd9f2']]
+var sink=0;
+/* keep the ground drift below the shop roofs: it dips while the stalls sit near the bottom of the screen */
+function dip(){var el=document.getElementById('cv'),to=0,i,top=0;if(el){var q=el.getBoundingClientRect(),k=innerWidth<700?3:4,roof=q.bottom-54*k,counter=q.bottom-20*k;
+  for(i=0;i<pile.length;i++)if(pile[i]>top)top=pile[i];
+  if(q.bottom>0&&roof<h)to=Math.max(0,Math.min(counter-(h-top-23),(h-roof)*2))}
+ sink+=(to-sink)*.2}
+function drawPile(dark,t){dip();x.save();x.translate(0,sink);var C=dark?[['#6f86b8','#53699c'],['#9db2dc','#7b92c2'],['#e3ecfb','#b4c6e8'],['#f4f8ff','#cbd9f2']]
   :[['#c3d6f6','#b0c6ee'],['#dbe8fc','#c6d9f7'],['#ffffff','#e3eefd'],['#ffffff','#eef5ff']],i;
  layer(C[0][0],C[0][1],15,8,.11,1.3,1.02,'rgba(80,100,170,.18)',12);
  layer(C[1][0],C[1][1],6,5,.17,4,1,'rgba(80,110,180,.22)',10);
@@ -1417,8 +1431,9 @@ function drawPile(dark,t){var C=dark?[['#6f86b8','#53699c'],['#9db2dc','#7b92c2'
  layer(C[3][0],C[3][1],-22,6,.09,2.6,.72,'rgba(90,125,200,.26)',14);
  /* twinkles */
  for(i=4;i<pile.length;i+=11){var a=Math.sin(t/420+i*7);if(a<.55||pile[i]<14)continue;var sx=i*S,sy=h-pile[i]*.7+8+(i%3)*5,l=(a-.55)*9;
-  x.strokeStyle=dark?'#ffffff':'#8fb4ee';x.lineWidth=1;x.beginPath();x.moveTo(sx-l,sy);x.lineTo(sx+l,sy);x.moveTo(sx,sy-l);x.lineTo(sx,sy+l);x.stroke()}}
-function brush(e){var p=e.touches?e.touches[0]:e,mx=p.clientX,my=p.clientY,dx=px===null?0:mx-px,R=38,i,o,t,cut;px=mx;py=my;
+  x.strokeStyle=dark?'#ffffff':'#8fb4ee';x.lineWidth=1;x.beginPath();x.moveTo(sx-l,sy);x.lineTo(sx+l,sy);x.moveTo(sx,sy-l);x.lineTo(sx,sy+l);x.stroke()}x.restore()}
+function knock(mx,my){if(window.brushRoof)window.brushRoof(mx,my).forEach(function(q){if(puff.length<160&&Math.random()<.6)puff.push({x:q.x,y:q.y,vx:rnd(-60,60),vy:rnd(-150,-30),s:rnd(1.5,3.5),l:1})})}
+function brush(e){var p=e.touches?e.touches[0]:e,mx=p.clientX,my=p.clientY,dx=px===null?0:mx-px,R=38,i,o,t,cut;px=mx;py=my;knock(mx,my);
  for(i=Math.max(0,(mx-R)/S|0);i<pile.length&&i*S<=mx+R;i++){o=i*S-mx;if(Math.abs(o)>R)continue;
   t=Math.max(0,h-(my+Math.sqrt(R*R-o*o)));cut=pile[i]-t;
   if(cut>0){pile[i]-=cut*.7;if(puff.length<160&&Math.random()<.5)puff.push({x:i*S,y:h-pile[i],vx:dx*6+rnd(-70,70),vy:rnd(-220,-60),s:rnd(1.5,4),l:1})}}
@@ -1430,7 +1445,7 @@ function draw(t){var dt=Math.min((t-last)/1000,.05),i,dark=r.getAttribute('data-
  f.forEach(function(s,n){s.y+=(12+s.s*9)*dt;s.x+=Math.sin(t/1200+s.p)*14*dt;s.a+=s.va*dt;
   if(s.x<-8)s.x=w+8;else if(s.x>w+8)s.x=-8;
   var hit=null;boxes.forEach(function(b){if(b&&s.x>b.r.left&&s.x<b.r.right&&s.y>b.r.top-8&&s.y<b.r.top+2)hit=b});
-  if(hit&&Math.random()<.6){capAdd(hit.o,s.x-hit.r.left+6,s.s*.05);f[n]=flake(rnd(-60,-8))}else if(s.y>h-(pile[Math.round(s.x/S)]||0)){add(s.x,s.s*.35);f[n]=flake(rnd(-60,-8))}else shape(s)});
+  if(hit&&Math.random()<.6){capAdd(hit.o,s.x-hit.r.left+6,s.s*.05);f[n]=flake(rnd(-60,-8))}else if(s.y>h+sink-(pile[Math.round(s.x/S)]||0)){add(s.x,s.s*.35);f[n]=flake(rnd(-60,-8))}else shape(s)});
  add(rnd(0,w),.8);
  for(i=1;i<pile.length-1;i++)pile[i]+=((pile[i-1]+pile[i+1])/2-pile[i])*.08;
  drawPile(dark,t);
@@ -1440,6 +1455,7 @@ function draw(t){var dt=Math.min((t-last)/1000,.05),i,dark=r.getAttribute('data-
  requestAnimationFrame(draw)}
 addEventListener('resize',size);addEventListener('pointermove',brush,{passive:true});addEventListener('touchmove',brush,{passive:true});
 ['pointerdown','touchend','pointercancel'].forEach(function(n){addEventListener(n,function(){px=null},{passive:true})});
+addEventListener('pointerdown',function(e){knock(e.clientX,e.clientY)},{passive:true});
 size();requestAnimationFrame(draw)})();</script>
 </body>
 </html>
