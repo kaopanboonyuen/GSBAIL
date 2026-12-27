@@ -1409,26 +1409,30 @@ function add(at,v){var i=Math.round(at/S),k;for(k=-5;k<=5;k++)if(pile[i+k]!==und
 var dots;
 function grain(){var g=document.createElement('canvas'),q,i;g.width=g.height=96;q=g.getContext('2d');
  for(i=0;i<150;i++){q.fillStyle=i%3?'rgba(130,165,220,.22)':'rgba(255,255,255,.95)';q.fillRect(Math.random()*96,Math.random()*96,1.4,1.4)}dots=x.createPattern(g,'repeat')}
-/* one drift contour: follows the pile, shifted by dy, with its own gentle waves */
-function ridge(dy,amp,freq,ph,keep){var i,p,y,py,px1,base=h+EXTRA+4;x.beginPath();x.moveTo(-4,base);
- for(i=0;i<pile.length;i++){p=pile[i];y=h-p*keep-dy-amp*Math.sin(i*freq+ph)*Math.min(1,p/30)+(p>2?0:6);
-  if(!i)x.lineTo(-4,y);else x.quadraticCurveTo(px1,py,(px1+i*S)/2,(py+y)/2);px1=i*S;py=y}
+/* natural drifts: uneven soft mounds, two depths only, no outlines */
+function lump(X,q){return .17*Math.sin(X*.0113+q)+.09*Math.sin(X*.0271+q*2.3)+.035*Math.sin(X*.063+q*4.1)}
+function ridge(dy,q,keep){var n=pile.length,i,k,p,c,X,px1,py,y,base=h+EXTRA+4;x.beginPath();x.moveTo(-4,base);
+ for(i=0;i<n+3;i+=3){X=Math.min(i,n-1);for(p=0,c=0,k=-4;k<=4;k++)if(pile[X+k]!==undefined){p+=pile[X+k]*(5-Math.abs(k));c+=5-Math.abs(k)}
+  p/=c;y=h-p*(keep+lump(X*S,q))-dy*Math.min(1,p/20)+(p>2?0:6);
+  if(!i)x.lineTo(-4,y);else x.quadraticCurveTo(px1,py,(px1+X*S)/2,(py+y)/2);px1=X*S;py=y}
  x.lineTo(w+4,py);x.lineTo(w+4,base);x.closePath()}
-function layer(top,bot,dy,amp,freq,ph,keep,shade,blur){var g=x.createLinearGradient(0,h-MAX,0,h+20);g.addColorStop(0,top);g.addColorStop(1,bot);
- ridge(dy,amp,freq,ph,keep);x.fillStyle=g;x.shadowColor=shade;x.shadowBlur=blur;x.shadowOffsetY=-3;x.fill();x.shadowColor='transparent';x.shadowBlur=0;x.shadowOffsetY=0}
+function drift(dy,q,keep,top,bot,edge,blur){var g=x.createLinearGradient(0,h-MAX,0,h+10);g.addColorStop(0,top);g.addColorStop(1,bot);
+ ridge(dy,q,keep);x.fillStyle=g;x.shadowColor=edge;x.shadowBlur=blur;x.fill();x.shadowColor='transparent';x.shadowBlur=0}
+/* broad, faint hollows give the front drift its volume */
+function hollows(dark){var X,i=0,r,y,g,c=dark?'70,95,150,':'150,180,232,';
+ for(X=40;X<w+80;X+=97+53*Math.sin(i*2.1),i++){r=60+34*Math.sin(i*3.7);y=h-(pile[Math.min(pile.length-1,Math.round(X/S))]||0)*.42+14*Math.sin(i*5.3);
+  x.save();x.translate(X,y+r*.3);x.scale(1.7,.55);g=x.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba('+c+(dark?'.34':'.3')+')');g.addColorStop(1,'rgba('+c+'0)');
+  x.fillStyle=g;x.beginPath();x.arc(0,0,r,0,6.3);x.fill();x.restore()}}
 var sink=0;
 /* keep the ground drift below the shop roofs: it dips while the stalls sit near the bottom of the screen */
 function dip(){var el=document.getElementById('cv'),to=0,i,top=0;if(el){var q=el.getBoundingClientRect(),k=innerWidth<700?3:4,roof=q.bottom-54*k,counter=q.bottom-20*k;
   for(i=0;i<pile.length;i++)if(pile[i]>top)top=pile[i];
-  if(q.bottom>0&&roof<h)to=Math.max(0,Math.min(counter-(h-top-23),(h-roof)*2))}
+  if(q.bottom>0&&roof<h)to=Math.max(0,Math.min(counter-(h-top*1.15-10),(h-roof)*2))}
  sink+=(to-sink)*.2}
-function drawPile(dark,t){dip();x.save();x.translate(0,sink);var C=dark?[['#6f86b8','#53699c'],['#9db2dc','#7b92c2'],['#e3ecfb','#b4c6e8'],['#f4f8ff','#cbd9f2']]
-  :[['#c3d6f6','#b0c6ee'],['#dbe8fc','#c6d9f7'],['#ffffff','#e3eefd'],['#ffffff','#eef5ff']],i;
- layer(C[0][0],C[0][1],15,8,.11,1.3,1.02,'rgba(80,100,170,.18)',12);
- layer(C[1][0],C[1][1],6,5,.17,4,1,'rgba(80,110,180,.22)',10);
- layer(C[2][0],C[2][1],-3,2.5,.29,0,.96,'rgba(70,105,180,.28)',11);
- ridge(-3,2.5,.29,0,.96);x.strokeStyle=dark?'rgba(255,255,255,.55)':'#ffffff';x.lineWidth=2;x.stroke();x.save();x.clip();x.fillStyle=dots;x.fillRect(0,h-MAX-30,w,MAX+EXTRA+40);x.restore();
- layer(C[3][0],C[3][1],-22,6,.09,2.6,.72,'rgba(90,125,200,.26)',14);
+function drawPile(dark,t){dip();x.save();x.translate(0,sink);var i;
+ drift(10,4.2,.93,dark?'#8ea3cf':'#d3e2fa',dark?'#7289bb':'#c4d7f5',dark?'rgba(20,20,60,.25)':'rgba(120,145,205,.22)',14);
+ drift(-4,1.1,.9,dark?'#eef3fd':'#ffffff',dark?'#bccbe8':'#edf4fe',dark?'rgba(30,40,90,.35)':'rgba(105,135,200,.26)',16);
+ ridge(-4,1.1,.9);x.save();x.clip();hollows(dark);x.globalAlpha=.55;x.fillStyle=dots;x.fillRect(0,h-MAX-40,w,MAX+EXTRA+50);x.restore();
  /* twinkles */
  for(i=4;i<pile.length;i+=11){var a=Math.sin(t/420+i*7);if(a<.55||pile[i]<14)continue;var sx=i*S,sy=h-pile[i]*.7+8+(i%3)*5,l=(a-.55)*9;
   x.strokeStyle=dark?'#ffffff':'#8fb4ee';x.lineWidth=1;x.beginPath();x.moveTo(sx-l,sy);x.lineTo(sx+l,sy);x.moveTo(sx,sy-l);x.lineTo(sx,sy+l);x.stroke()}x.restore()}
