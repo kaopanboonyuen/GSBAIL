@@ -830,6 +830,8 @@ body{font-family:Inter,'Noto Sans Thai',system-ui,sans-serif;text-rendering:opti
 </style><div class="wrap">
 <div class="hd rv"><h2 id="awT">KAO, <em>honoured.</em></h2><span class="scrawl">NRCT · fiscal year 2027 ★</span></div>
 <p class="aw-lead rv">Our research <b>KAO</b> has been awarded the <b>NRCT Quality Achievement Certificate</b> by the National Research Council of Thailand (NRCT), fiscal year 2027 (B.E. 2570).</p>
+<div class="aw-hl rv" lang="th"><strong>แลปธนาคารรัฐ ก็ทำวิจัยเชิงลึกได้!</strong>
+<p><b>KAO</b> งานวิจัย AI เชิงลึกด้านภาพถ่ายดาวเทียมของ <b>GSBAIL ธนาคารออมสิน</b> คว้า<b>ประกาศนียบัตรผลงานวิจัยคุณภาพระดับชาติ</b> จากสำนักงานการวิจัยแห่งชาติ (วช.) ประจำปีงบประมาณ 2570</p></div>
 
 <div class="aw-card rv">
 <svg class="aw-medal" viewBox="0 0 220 250" role="img" aria-label="Gold medal marked KAO, number 98">
@@ -887,7 +889,42 @@ function loop(now){if(!vis)return;requestAnimationFrame(loop);if(now-last<80)ret
 c.addEventListener('click',()=>{t=0;if(RM)draw(1)});
 if(RM){draw(1);return}draw(0);
 new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(loop)}else if(!v)vis=false}).observe(c)})();
-</script></section>
+</script>
+<canvas id="awFx" aria-hidden="true"></canvas>
+<style>
+#awFx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5}
+#award .aw-hl{margin:-14px 0 36px;max-width:66ch}
+#award .aw-hl strong{display:block;font-size:clamp(1.6rem,4.6vw,2.9rem);line-height:1.45;background:linear-gradient(90deg,#ED058D,#d99a1e,#ff4fae,#8a2be2,#ED058D);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:awFlow 6s linear infinite}
+@keyframes awFlow{to{background-position:300% 0}}
+#award .aw-hl p{color:var(--mut)}#award .aw-hl p b{color:var(--ink)}
+#award .aw-medal{animation:awFloat 3.6s ease-in-out infinite;cursor:pointer}
+@keyframes awFloat{0%,100%{transform:translateY(0) rotate(-4deg);filter:drop-shadow(0 6px 8px #d99a1e55)}50%{transform:translateY(-14px) rotate(4deg);filter:drop-shadow(0 18px 26px #ffc93ccc)}}
+#award .aw-rays{animation-duration:12s}
+#award .aw-card{animation:awGlow 3s ease-in-out infinite}
+@keyframes awGlow{50%{box-shadow:8px 8px 0 var(--gd),0 0 46px #ff4fae77}}
+#award .aw-card::after{animation-duration:3.5s}
+#award .aw-stats div{animation:awBob 3s ease-in-out infinite}
+#award .aw-stats div:nth-child(2){animation-delay:.25s}#award .aw-stats div:nth-child(3){animation-delay:.5s}#award .aw-stats div:nth-child(4){animation-delay:.75s}
+@keyframes awBob{50%{transform:translateY(-8px);border-color:#ED058D}}
+@media(prefers-reduced-motion:reduce){#awFx{display:none}#award .aw-hl strong,#award .aw-medal,#award .aw-card,#award .aw-stats div{animation:none}}
+</style>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const s=document.getElementById('award'),c=document.getElementById('awFx'),g=c.getContext('2d'),C=['#ED058D','#ff4fae','#ffd66b','#d99a1e','#8a2be2','#58b7e8'];
+let P=[],on=false,raf=0,next=0;
+function size(){const w=s.clientWidth,h=s.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}}
+function burst(x,y,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=2+Math.random()*6;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,l:1,c:C[i%C.length],r:3+Math.random()*5,star:i%4==0})}}
+function view(){const r=s.getBoundingClientRect(),top=Math.max(0,-r.top);return[top,Math.max(200,Math.min(innerHeight,r.bottom)-Math.max(0,r.top))]}
+function star(r){g.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.45:r,a=i*.628;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.fill()}
+function loop(t){if(!on)return;raf=requestAnimationFrame(loop);size();g.clearRect(0,0,c.width,c.height);const[top,h]=view();
+if(t>next){next=t+1400;burst(c.width*(Math.random()<.5?.04+Math.random()*.16:.8+Math.random()*.16),top+h*(.15+Math.random()*.4),36)}
+if(P.length<400&&Math.random()<.35)P.push({x:Math.random()*c.width,y:top,vx:Math.random()-.5,vy:1,l:1,c:C[Math.random()*6|0],r:3+Math.random()*3,star:false});
+P=P.filter(p=>(p.l-=.009)>0);for(const p of P){p.vx*=.98;p.vy=p.vy*.98+.09;p.x+=p.vx;p.y+=p.vy;g.save();g.globalAlpha=p.l;g.fillStyle=p.c;g.translate(p.x,p.y);g.rotate(p.l*9);p.star?star(p.r*1.5):g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);g.restore()}}
+new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;size();const[top,h]=view();burst(c.width*.2,top+h*.5,90);burst(c.width*.8,top+h*.4,90);raf=requestAnimationFrame(loop)}else if(!v){on=false;cancelAnimationFrame(raf);P=[]}}).observe(s);
+const m=s.querySelector('.aw-medal');m.addEventListener('click',()=>{const a=m.getBoundingClientRect(),r=s.getBoundingClientRect();burst(a.left-r.left+a.width/2,a.top-r.top+a.height/2,120)});
+s.querySelectorAll('.aw-stats b').forEach(el=>{const raw=el.textContent,n=parseInt(raw.replace('#',''),10);new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1600));el.textContent=(raw[0]=='#'?'#':'')+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.6}).observe(el)})})();
+</script>
+</section>
 
 <section id="logo"><div class="wrap">
 <div class="hd rv"><h2>Our <em>Logo.</em></h2><span class="scrawl">take it, mention us ♡</span></div>
