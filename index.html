@@ -1532,10 +1532,10 @@ new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();pi
 <script>
 (function(){var f=document.getElementById('stgF'),b=f&&f.querySelector('.stg-t');if(!b)return;b.onclick=function(){var on=f.classList.toggle('full');b.setAttribute('aria-pressed',on);b.textContent=on?'⤡ wide crop':'⤢ full frame'}})();
 </script>
-<!-- Snow with piles you can brush away, 22 Dec - 5 Jan. Preview: ?snow=1, off: ?snow=0 -->
+<!-- Snow with piles you can brush away, 22 Dec - 15 Jan. Preview: ?snow=1, off: ?snow=0 -->
 <script>(function(){
 var r=document.documentElement,d=new Date(),m=d.getMonth(),q=/[?&]snow=([01])/.exec(location.search);
-if(!(q?q[1]=='1':(m==11&&d.getDate()>=22)||(m==0&&d.getDate()<=5))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!(q?q[1]=='1':(m==11&&d.getDate()>=22)||(m==0&&d.getDate()<=15))||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 window.SNOW=performance.now()/1000;
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),EXTRA=IOS?180:0;
 var c=document.createElement('canvas');c.id='snow';c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
