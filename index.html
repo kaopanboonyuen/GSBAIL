@@ -1544,12 +1544,12 @@ function rnd(a,b){return a+Math.random()*(b-a)}
 function flake(y){var t=Math.random()*4|0,s=rnd(2,5),pts=[],i;
  for(i=0;i<7;i++)pts.push(rnd(.45,1.35));
  return{x:rnd(0,w),y:y,s:s,t:t,pts:pts,a:rnd(0,6.3),va:rnd(-1,1),p:rnd(0,6.3)}}
-/* iOS Safari clips fixed layers above its floating toolbar, so there the canvas is absolute, follows the scroll and reaches behind the bar */
+/* iOS: a sticky holder is pinned by the browser itself while scrolling (no JS lag), and the canvas hangs below it behind the toolbar */
 var box=null,boxH=0;
-if(IOS){box=document.createElement('div');box.style.cssText='position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:15';
- document.body.appendChild(box);box.appendChild(c);c.style.cssText='position:absolute;left:0;top:0;width:100%;pointer-events:none'}
-function follow(){if(!IOS)return;var H=document.body.offsetHeight;if(H!==boxH){boxH=H;box.style.height=H+'px'}
- c.style.height=(h+EXTRA)+'px';c.style.transform='translate3d(0,'+Math.max(0,scrollY)+'px,0)'}
+if(IOS){box=document.createElement('div');box.style.cssText='position:absolute;left:0;top:0;width:100%;overflow:clip;pointer-events:none;z-index:15';
+ var pin=document.createElement('div');pin.style.cssText='position:-webkit-sticky;position:sticky;top:0;height:0';
+ document.body.appendChild(box);box.appendChild(pin);pin.appendChild(c);c.style.cssText='position:absolute;left:0;top:0;width:100%;pointer-events:none'}
+function follow(){if(!IOS)return;var H=document.body.offsetHeight;if(H!==boxH){boxH=H;box.style.height=H+'px'}}
 /* snow caps sitting on the hero buttons */
 var caps=[].map.call(document.querySelectorAll('.hero .btn'),function(el,n){var cv=document.createElement('canvas');el.style.position='relative';
  cv.setAttribute('aria-hidden','true');cv.style.cssText='position:absolute;left:-6px;bottom:100%;margin-bottom:-10px;pointer-events:none';el.appendChild(cv);
@@ -1570,7 +1570,7 @@ function capDraw(o,dark){var g=o.g,n=o.v.length,y=24,i,top=[],end=o.W;
  g.shadowColor='rgba(90,70,150,.28)';g.shadowBlur=5;g.shadowOffsetY=3;g.fillStyle=dark?'#9fb4da':'#bcd2f3';body(0,8);
  g.shadowColor='transparent';g.fillStyle=dark?'#cddaf2':'#e3eefd';body(1.5,6);
  g.save();g.translate(0,-2);g.fillStyle=dark?'#eaf1fd':'#ffffff';body(3,3);g.restore()}
-function size(){var k=Math.min(devicePixelRatio||1,2),i,n;w=innerWidth;h=innerHeight;c.width=w*k;c.height=(h+EXTRA)*k;x.setTransform(k,0,0,k,0,0);follow();caps.forEach(capSize);grain();
+function size(){var k=Math.min(devicePixelRatio||1,2),i,n;w=innerWidth;h=innerHeight;c.width=w*k;c.height=(h+EXTRA)*k;x.setTransform(k,0,0,k,0,0);if(IOS)c.style.height=(h+EXTRA)+'px';follow();caps.forEach(capSize);if(!dots)grain();
  MAX=w<700?Math.min(70,h*.09):Math.min(84,h*.105);n=Math.ceil(w/S)+1;while(pile.length<n)pile.push(0);pile.length=n;
  n=Math.min(140,Math.round(w/9));while(f.length<n)f.push(flake(rnd(-h,h)));f.length=n}
 function shape(s){var i,a,l;x.save();x.translate(s.x,s.y);x.rotate(s.a);x.beginPath();
@@ -1590,6 +1590,7 @@ function ridge(dy,q,keep){var n=pile.length,i,k,p,c,X,px1,py,y,base=h+EXTRA+4;x.
   if(!i)x.lineTo(-4,y);else x.quadraticCurveTo(px1,py,(px1+X*S)/2,(py+y)/2);px1=X*S;py=y}
  x.lineTo(w+4,py);x.lineTo(w+4,base);x.closePath()}
 function drift(dy,q,keep,top,bot,edge,blur){var g=x.createLinearGradient(0,h-MAX,0,h+10);g.addColorStop(0,top);g.addColorStop(1,bot);
+ if(IOS){ridge(dy+3,q,keep);x.fillStyle=edge;x.fill();blur=0;edge='transparent'}
  ridge(dy,q,keep);x.fillStyle=g;x.shadowColor=edge;x.shadowBlur=blur;x.fill();x.shadowColor='transparent';x.shadowBlur=0}
 /* broad, faint hollows give the front drift its volume */
 function hollows(dark){var X,i=0,r,y,g,c=dark?'70,95,150,':'150,180,232,';
